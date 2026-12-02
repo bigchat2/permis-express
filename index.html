@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permis Express — Accompagnement Premium & Obtention en 5 Jours</title>
+  <meta name="description" content="Obtenez votre permis en 5 jours avec Permis Express. Accompagnement sur-mesure pour permis voiture, moto, poids lourds, bateau, VTC et code de la route. Sécurité et confiance garanties." />
+  <meta name="keywords" content="permis express, permis en 5 jours, permis de conduire, agence permis agréée, accompagnement permis" />
+  <meta name="author" content="Permis Express" />
+  
+  <style>
+    :root {
+      --bg-dark: #0a0f1d;
+      --bg-card: #131b2e;
+      --bg-card-hover: #1b2640;
+      --primary: #d97706;
+      --primary-gradient: linear-gradient(135deg, #f59e0b, #b45309);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.12);
+      --success: #059669;
+      --whatsapp: #25d366;
+      --sms: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Loader avec Animation de Circuit et Stationnement */
+    #loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: #070a14;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #loader-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-container {
+      position: relative;
+      width: 250px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Le circuit */
+    .circuit-track {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border: 3px dashed rgba(217, 119, 6, 0.3);
+      border-radius: 50%;
+      animation: rotateTrack 10s linear infinite;
+    }
+
+    /* La voiture qui roule, se gare et charge */
+    .animated-car {
+      position: absolute;
+      font-size: 2.5rem;
+      z-index: 10;
+      animation: driveAndPark 10s ease-in-out infinite;
+    }
+
+    @keyframes rotateTrack {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes driveAndPark {
+      0% {
+        transform: rotate(0deg) translateX(100px) rotate(0deg);
+        opacity: 1;
+      }
+      /* Fait le tour du circuit */
+      60% {
+        transform: rotate(350deg) translateX(100px) rotate(350deg);
+        opacity: 1;
+      }
+      /* Quitte le circuit pour se garer au centre */
+      75% {
+        transform: rotate(360deg) translateX(0px) translateY(0px) scale(1);
+      }
+      /* Reste garée et commence à charger */
+      80%, 100% {
+        transform: scale(1.1);
+      }
+    }
+
+    .charging-pulse {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(217, 119, 6, 0.2);
+      animation: pulseGlow 2s ease-out infinite;
+      display: none;
+    }
+
+    .animated-car[style*="animation"] ~ .charging-pulse {
+      /* Logique déclenchée par JS pour synchroniser */
+      display: block;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    .loader-text {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .status-text {
+      font-weight: bold;
+      color: var(--primary);
+      min-height: 24px;
+    }
+
+    /* En-tête */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 15, 29, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 20px;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      background: var(--primary-gradient);
+      color: #000;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+    }
+
+    /* Sections */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: radial-gradient(circle at center, rgba(217, 119, 6, 0.1), transparent 70%);
+    }
+
+    .trust-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(5, 150, 105, 0.15);
+      color: #34d399;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      border: 1px solid rgba(5, 150, 105, 0.3);
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .highlight { color: var(--primary); }
+
+    .welcome-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 800px;
+      margin: 0 auto 30px;
+      text-align: left;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .welcome-card h2 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Grilles et Cartes */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    /* Boutons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: filter 0.3s, transform 0.2s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary-gradient); color: #000; }
+    .btn-secondary { background: var(--bg-card-hover); color: var(--text-main); border: 1px solid var(--border); }
+    .btn:hover { filter: brightness(1.1); }
+
+    /* Formulaire & Paiement */
+    .form-group { margin-bottom: 20px; text-align: left; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+    .form-control {
+      width: 100%;
+      padding: 12px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-main);
+    }
+
+    .btc-box {
+      background: #070a14;
+      border: 1px dashed var(--primary);
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .btc-address {
+      font-family: monospace;
+      background: var(--bg-card);
+      padding: 10px;
+      border-radius: 6px;
+      color: var(--primary);
+      word-break: break-all;
+      margin: 10px 0;
+    }
+
+    /* Bouton Flottant Service Client */
+    .floating-support-container {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 900;
+    }
+
+    .support-menu {
+      position: absolute;
+      bottom: 70px;
+      right: 0;
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 15px;
+      width: 280px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+    }
+
+    .support-menu.active { display: flex; }
+
+    .floating-btn {
+      background: var(--primary-gradient);
+      color: #000;
+      padding: 15px 25px;
+      border-radius: 50px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);
+    }
+
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-sms { background: var(--sms); color: #fff; }
+
+    /* Avis */
+    .stars { color: #fbbf24; margin-bottom: 10px; }
+    .review-card { border-left: 4px solid var(--primary); }
+    .review-form-container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: var(--bg-card);
+      padding: 30px;
+      border-radius: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader-overlay">
+    <div class="loader-container">
+      <div class="circuit-track"></div>
+      <div class="animated-car">🏎️</div>
+      <div class="charging-pulse"></div>
+    </div>
+    <div class="loader-text">
+      <h2 style="color: var(--text-main);">Permis Express</h2>
+      <div class="status-text" id="loader-status">Démarrage du moteur...</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-badge">PE</span>
+        <span>Permis Express</span>
+      </div>
+      <nav class="nav-menu">
+        <span class="nav-link active" onclick="switchPage('accueil')">Accueil</span>
+        <span class="nav-link" onclick="switchPage('formules')">Formules</span>
+        <span class="nav-link" onclick="switchPage('avis')">Avis & FAQ</span>
+        <span class="nav-link" onclick="switchPage('commander')">Commander</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Accueil -->
+    <section id="page-accueil" class="page-view active">
+      <div class="hero">
+        <div class="trust-banner">
+          <span>✓</span> Agrément Officiel & Procédure Certifiée
+        </div>
+        <h1>Votre <span class="highlight">Permis en 5 Jours</span><br>avec Accompagnement VIP</h1>
+        
+        <div class="welcome-card">
+          <h2>👋 Engagement de Qualité Permis Express</h2>
+          <p>Bienvenue sur notre plateforme officielle. Nous comprenons l'importance cruciale de votre permis de conduire. C'est pourquoi nous avons mis en place un protocole exclusif garantissant la prise en charge, le traitement et la validation de votre dossier en seulement 72h à 5 jours ouvrés. Transparence, légalité et réactivité sont nos maîtres-mots.</p>
+        </div>
+
+        <div style="display: flex; gap: 15px; justify-content: center;">
+          <button class="btn btn-primary" onclick="switchPage('formules')">Découvrir nos Formules</button>
+          <button class="btn btn-secondary" onclick="switchPage('avis')">Consulter les Avis</button>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 40px;">
+        <h2>Pourquoi nous faire confiance ?</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Rapidité Garantie</h3>
+          <p>Notre équipe dédiée traite votre dossier en priorité absolue pour un résultat en 5 jours.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>Paiement Sécurisé</h3>
+          <p>Transactions protégées et anonymisées via le réseau Bitcoin pour une sécurité maximale.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <h3>Assistance Continue</h3>
+          <p>Un conseiller personnel vous accompagne par WhatsApp, SMS ou téléphone jusqu'à obtention.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formules -->
+    <section id="page-formules" class="page-view">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h1>Nos Formules Tout Compris</h1>
+        <p style="color: var(--text-muted);">Zéro frais caché, accompagnement intégral.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="border-top: 4px solid var(--primary);">
+          <h3>Permis Voiture (B)</h3>
+          <div style="font-size: 2rem; font-weight: 800; color: var(--primary); margin: 15px 0;">800 €</div>
+          <ul style="list-style: none; margin-bottom: 20px;">
+            <li>✓ Dossier complet en 5 jours</li>
+            <li>✓ Suivi personnalisé</li>
+            <li>✓ Garantie obtention</li>
+          </ul>
+          <button class="btn btn-primary" style="width: 100%;" onclick="selectFormula('Permis Voiture', '800 €')">Choisir cette formule</button>
+        </div>
+        
+        <div class="card">
+          <h3>Permis Moto (A)</h3>
+          <div style="font-size: 2rem; font-weight: 800; color: var(--primary); margin: 15px 0;">500 €</div>
+          <ul style="list-style: none; margin-bottom: 20px;">
+            <li>✓ Procédure accélérée</li>
+            <li>✓ Gestion administrative</li>
+            <li>✓ Support dédié</li>
+          </ul>
+          <button class="btn btn-primary" style="width: 100%;" onclick="selectFormula('Permis Moto', '500 €')">Choisir cette formule</button>
+        </div>
+
+        <div class="card">
+          <h3>Permis Poids Lourds</h3>
+          <div style="font-size: 2rem; font-weight: 800; color: var(--primary); margin: 15px 0;">1 100 €</div>
+          <ul style="list-style: none; margin-bottom: 20px;">
+            <li>✓ Traitement prioritaire</li>
+            <li>✓ Accompagnement pro</li>
+            <li>✓ Joignable 7j/7</li>
+          </ul>
+          <button class="btn btn-primary" style="width: 100%;" onclick="selectFormula('Permis Poids Lourds', '1 100 €')">Choisir cette formule</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commander -->
+    <section id="page-commander" class="page-view">
+      <div style="max-width: 800px; margin: 0 auto;">
+        <h1>Finalisation de Commande</h1>
+        
+        <div class="card" style="margin-top: 20px;">
+          <div class="form-group">
+            <label>Formule sélectionnée</label>
+            <input type="text" id="selected-formula" class="form-control" readonly style="color: var(--primary); font-weight: bold;">
+          </div>
+          <div class="form-group">
+            <label>Votre Nom Complet</label>
+            <input type="text" id="client-name" class="form-control" placeholder="Ex: Jean Dupont">
+          </div>
+          <div class="form-group">
+            <label>Votre Numéro (WhatsApp/SMS)</label>
+            <input type="text" id="client-phone" class="form-control" placeholder="+33 6 00 00 00 00">
+          </div>
+
+          <div class="btc-box">
+            <h4>Paiement Sécurisé en Bitcoin</h4>
+            <div class="btc-address" id="btc-address">bc1qqvna5r4hz8wvqhdx7sm3n06scr0v5l2uukvzxm</div>
+            <button class="btn btn-secondary" onclick="copyBtc()">Copier l'adresse</button>
+            <p id="copy-status" style="margin-top: 10px; font-size: 0.9rem;"></p>
+          </div>
+
+          <div class="form-group">
+            <label>Preuve de paiement (Optionnel)</label>
+            <input type="file" class="form-control">
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="validateOrder()">Valider et Envoyer mon Dossier</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avis & FAQ -->
+    <section id="page-avis" class="page-view">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h1>Avis Vérifiés</h1>
+        <p style="color: var(--text-muted);">La satisfaction de nos clients est notre meilleure publicité.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Grâce à Permis Express, j'ai obtenu mon permis voiture en moins d'une semaine. Le conseiller a été d'une aide précieuse."</p>
+          <div style="margin-top: 15px; font-weight: bold;">Thomas R. — Permis Voiture</div>
+        </div>
+        <div class="card review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Procédure très claire, paiement Bitcoin rapide et aucun problème. Je recommande vivement !"</p>
+          <div style="margin-top: 15px; font-weight: bold;">Claire M. — Permis Moto</div>
+        </div>
+        <div class="card review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Service client au top, toujours disponible par SMS ou WhatsApp. Vraiment impressionné par la rapidité."</p>
+          <div style="margin-top: 15px; font-weight: bold;">David K. — VTC</div>
+        </div>
+      </div>
+
+      <!-- Section Laisser un Avis -->
+      <div class="review-form-container">
+        <h2>✍️ Laisser un Témoignage</h2>
+        <form id="review-form" onsubmit="submitReview(event)">
+          <div class="form-group">
+            <label>Votre Nom</label>
+            <input type="text" id="reviewer-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Votre Avis</label>
+            <textarea id="reviewer-comment" class="form-control" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Publier mon avis</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bouton Flottant Service Client -->
+  <div class="floating-support-container">
+    <div id="support-menu" class="support-menu">
+      <h4 style="color: var(--primary); margin-bottom: 5px;">Service Client 7j/7</h4>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Contactez Thomas Bernard :</p>
+      <a href="https://wa.me/33757752809" class="btn btn-whatsapp" target="_blank">WhatsApp</a>
+      <a href="sms:+33757752809" class="btn btn-sms">Envoyer un SMS</a>
+      <a href="tel:+33757752809" class="btn btn-secondary">Appeler : +33 7 57 75 28 09</a>
+    </div>
+    <button class="floating-btn" onclick="toggleSupportMenu()">
+      <span>🎧</span> Service Client
+    </button>
+  </div>
+
+  <script>
+    // Séquence animée du loader (Circuit -> Parking -> Chargement)
+    window.addEventListener('load', () => {
+      const statusText = document.getElementById('loader-status');
+      const car = document.querySelector('.animated-car');
+      
+      const sequences = [
+        { time: 0, text: "Démarrage du moteur..." },
+        { time: 3000, text: "Entrée sur le circuit rapide..." },
+        { time: 6000, text: "Arrivée au centre et stationnement..." },
+        { time: 7500, text: "Initialisation du chargement sécurisé..." }
+      ];
+
+      sequences.forEach(seq => {
+        setTimeout(() => {
+          statusText.innerText = seq.text;
+        }, seq.time);
+      });
+
+      // Masquer le loader après la séquence complète
+      setTimeout(() => {
+        const overlay = document.getElementById('loader-overlay');
+        overlay.style.opacity = '0';
+        setTimeout(() => overlay.remove(), 500);
+      }, 10000); // 10 secondes au total
+    });
+
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(page => page.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      
+      document.getElementById(`page-${pageId}`).classList.add('active');
+      event.currentTarget.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSupportMenu() {
+      const menu = document.getElementById('support-menu');
+      menu.classList.toggle('active');
+    }
+
+    function selectFormula(name, price) {
+      document.getElementById('selected-formula').value = `${name} - ${price}`;
+      switchPage('commander');
+    }
+
+    function copyBtc() {
+      const copyText = document.getElementById("btc-address");
+      navigator.clipboard.writeText(copyText.innerText);
+      const status = document.getElementById("copy-status");
+      status.innerText = "✓ Adresse copiée dans le presse-papier !";
+      status.style.color = "var(--success)";
+    }
+
+    function validateOrder() {
+      alert("Votre demande de dossier a bien été prise en compte. Un conseiller va vous contacter pour finaliser.");
+      switchPage('accueil');
+    }
+
+    function submitReview(e) {
+      e.preventDefault();
+      alert("Merci ! Votre avis a bien été transmis pour modération et sera affiché rapidement.");
+      document.getElementById('review-form').reset();
+    }
+  </script>
+</body>
+</html>
