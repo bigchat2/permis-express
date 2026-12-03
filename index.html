@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permis Express — Accompagnement à l'obtention de votre permis en 5 jours</title>
+  <meta name="description" content="Permis Express vous accompagne pour obtenir votre permis en 5 jours : Permis voiture, Permis moto, Permis poids lourds, Code de la route, Permis bateau et VTC. Service client par WhatsApp, SMS et téléphone." />
+  <meta name="keywords" content="permis, permis express, permis en 5 jours, permis de conduire, permis voiture, permis moto, permis poids lourds, code de la route, permis bateau, VTC, service client permis" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Permis Express - Thomas Bernard" />
+
+  <!-- Open Graph / Partage Réseaux Sociaux -->
+  <meta property="og:title" content="Permis Express — Obtention de votre permis en 5 jours" />
+  <meta property="og:description" content="Accompagnement complet à l'obtention de votre permis express en 5 jours. Service client joignable par WhatsApp, SMS et téléphone." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+
+  <!-- Données structurées Schema.org pour le SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Permis Express",
+    "description": "Accompagnement à l'obtention du permis express en 5 jours (voiture, moto, poids lourds, bateau, VTC et code de la route).",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "15 Avenue de la République",
+      "addressLocality": "Paris",
+      "postalCode": "75011",
+      "addressCountry": "FR"
+    },
+    "telephone": "+33757752809",
+    "email": "mrjizrel33@gmail.com"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: #111827;
+      --bg-card-hover: #172033;
+      --primary: #f59e0b;
+      --primary-hover: #d97706;
+      --accent: #3b82f6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+      --success: #10b981;
+      --whatsapp: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ================= ÉCRAN D'ANIMATION (10s OUVERTURE / 2s TRANSITION) ================= */
+    #loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #131c31 0%, #070a12 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #loader-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-emblem {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(245, 158, 11, 0.18);
+      border-top-color: var(--primary);
+      border-right-color: var(--accent);
+      animation: spin 1.2s linear infinite;
+    }
+
+    .loader-ring-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 2px solid rgba(59, 130, 246, 0.2);
+      border-bottom-color: var(--primary);
+      animation: spinReverse 1.8s linear infinite;
+    }
+
+    .loader-icon {
+      font-size: 2rem;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .loader-title {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff, #f59e0b, #ffffff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 2.5s linear infinite;
+      text-align: center;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    .loader-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 8px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 340px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    .loader-percent {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= NAVIGATION & MENU 3 POINTS ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), #fbbf24);
+      color: #090d16;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .menu-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .current-page-pill {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .dots-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .dots-btn:hover, .dots-btn[aria-expanded="true"] {
+      background: var(--bg-card-hover);
+      border-color: var(--primary);
+    }
+
+    .dots-btn:active {
+      transform: scale(0.96);
+    }
+
+    .dots-btn span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      display: block;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 255px;
+      background: #111827;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 200;
+      animation: dropdownFade 0.18s ease;
+    }
+
+    .dropdown-menu.open {
+      display: flex;
+    }
+
+    @keyframes dropdownFade {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dropdown-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 11px 14px;
+      border-radius: 10px;
+      transition: background 0.18s ease, color 0.18s ease;
+      cursor: pointer;
+    }
+
+    .dropdown-menu a:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .dropdown-menu a.active {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .dropdown-menu a.menu-order-highlight {
+      margin-top: 4px;
+      background: var(--primary);
+      color: #090d16;
+      font-weight: 700;
+    }
+
+    .dropdown-menu a.menu-order-highlight:hover {
+      background: var(--primary-hover);
+    }
+
+    /* ================= SECTIONS / PAGES ================= */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 20px 110px;
+      min-height: calc(100vh - 180px);
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeInPage 0.4s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeInPage {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= HERO & MESSAGE D'ACCUEIL ================= */
+    .hero {
+      text-align: center;
+      padding: 48px 22px;
+      background: radial-gradient(circle at top, rgba(245, 158, 11, 0.15), transparent 65%),
+                  linear-gradient(180deg, rgba(17, 24, 39, 0.85), rgba(9, 13, 22, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      margin-bottom: 42px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      max-width: 840px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .welcome-message-box {
+      max-width: 740px;
+      margin: 0 auto 28px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 16px;
+      padding: 20px 22px;
+      text-align: left;
+    }
+
+    .welcome-message-box h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .welcome-message-box p {
+      color: #e2e8f0;
+      font-size: 1rem;
+      margin-bottom: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #090d16;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #052316;
+    }
+
+    .btn-success:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #062b14;
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-sms {
+      background: #3b82f6;
+      color: #ffffff;
+    }
+
+    .btn-sms:hover {
+      background: #2563eb;
+    }
+
+    .btn-call {
+      background: #f8fafc;
+      color: #090d16;
+    }
+
+    .btn-call:hover {
+      background: #e2e8f0;
+    }
+
+    /* ================= GRILLES & CARTES ================= */
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-header h2, .section-header h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.4);
+      background: var(--bg-card-hover);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ================= TARIFS FORMULES PERMIS ================= */
+    .pricing-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #60a5fa;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .price-tag {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 14px 0;
+    }
+
+    .price-tag span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 14px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .feature-list li {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    /* ================= COMMANDE, PAIEMENT BITCOIN & FICHE PRÉ-REMPLIE ================= */
+    .order-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .order-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 7px;
+      color: #e2e8f0;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090d16;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .btc-box {
+      background: linear-gradient(180deg, #131c31 0%, #0d1322 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .btc-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .qr-wrapper {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 14px;
+      display: inline-block;
+      margin: 10px 0 14px;
+    }
+
+    .qr-wrapper img {
+      display: block;
+      width: 165px;
+      height: 165px;
+    }
+
+    .btc-address-box {
+      background: #070a12;
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      padding: 11px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
+      color: #fbbf24;
+      margin-bottom: 12px;
+    }
+
+    .copy-feedback {
+      font-size: 0.85rem;
+      color: var(--success);
+      min-height: 20px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .confirmation-sheet {
+      margin-top: 22px;
+      background: #0b1220;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 16px;
+      padding: 20px;
+      display: none;
+    }
+
+    .confirmation-sheet.active {
+      display: block;
+      animation: fadeInPage 0.3s ease;
+    }
+
+    .sheet-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0 16px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 540px) {
+      .sheet-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sheet-item span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .sheet-item strong {
+      color: var(--text-main);
+    }
+
+    .photo-preview-box {
+      margin-top: 12px;
+      display: none;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .photo-preview-box.active {
+      display: block;
+    }
+
+    .photo-preview-box img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      margin-top: 8px;
+      object-fit: contain;
+    }
+
+    /* ================= AVIS CLIENTS & FAQ ================= */
+    .stars {
+      color: var(--primary);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .review-author {
+      margin-top: 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .review-author span {
+      display: block;
+      font-weight: 400;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .leave-review-section {
+      max-width: 720px;
+      margin: 36px auto 0;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .faq-item h3 {
+      font-size: 1.08rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .faq-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ================= SECTION SERVICE CLIENT ================= */
+    .support-channels {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    /* ================= BOUTON FLOTTANT SERVICE CLIENT ================= */
+    .floating-support-wrapper {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .floating-support-panel {
+      width: 310px;
+      max-width: calc(100vw - 44px);
+      background: #111827;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      animation: dropdownFade 0.2s ease;
+    }
+
+    .floating-support-panel.open {
+      display: flex;
+    }
+
+    .floating-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .floating-panel-header strong {
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .floating-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .floating-support-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--primary), #fbbf24);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .floating-support-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(245, 158, 11, 0.45);
+    }
+
+    .floating-support-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #060911;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 480px) {
+      .current-page-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÉCRAN D'ANIMATION : 10s À L'ENTRÉE / 2s ENTRE LES PAGES -->
+  <div id="loader-overlay" role="status" aria-live="polite">
+    <div class="loader-emblem">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-icon">🚘</div>
+    </div>
+    <div class="loader-title">Permis Express</div>
+    <div class="loader-subtitle" id="loader-message">Préparation de votre espace permis...</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="loader-percent" id="loader-percent">0%</div>
+  </div>
+
+  <!-- EN-TÊTE & MENU À 3 POINTS -->
+  <header>
+    <div class="nav-container">
+      <a class="brand" onclick="navigateTo('accueil')">
+        <span class="brand-badge">PE</span>
+        <span>Permis Express</span>
+      </a>
+
+      <div class="menu-wrapper" id="menu-wrapper">
+        <span class="current-page-pill" id="current-page-label">Accueil</span>
+        <button
+          type="button"
+          class="dots-btn"
+          id="dots-menu-btn"
+          aria-label="Ouvrir le menu des pages"
+          aria-expanded="false"
+          aria-controls="dots-dropdown"
+          onclick="toggleMenu(event)"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="dropdown-menu" id="dots-dropdown" aria-label="Menu des pages">
+          <a id="nav-accueil" class="active" onclick="navigateTo('accueil')">
+            <span>Accueil</span>
+            <span>🏠</span>
+          </a>
+          <a id="nav-formules" onclick="navigateTo('formules')">
+            <span>Formules Permis</span>
+            <span>🚘</span>
+          </a>
+          <a id="nav-avis" onclick="navigateTo('avis')">
+            <span>Avis &amp; FAQ</span>
+            <span>⭐</span>
+          </a>
+          <a id="nav-service" onclick="navigateTo('service')">
+            <span>Service Client</span>
+            <span>🎧</span>
+          </a>
+          <a id="nav-mentions" onclick="navigateTo('mentions')">
+            <span>Mentions Légales</span>
+            <span>📄</span>
+          </a>
+          <a id="nav-commander" class="menu-order-highlight" onclick="navigateTo('commander')">
+            <span>Commander</span>
+            <span>₿</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= PAGE 1 : ACCUEIL ================= -->
+    <section id="page-accueil" class="page-view active">
+      <div class="hero">
+        <span class="hero-tag">⚡ Accompagnement à l'obtention de votre permis express en 5 jours</span>
+        <h1>Bienvenue chez <span>Permis Express</span> : obtenez votre permis en 5 jours</h1>
+
+        <!-- Message d'accueil dédié -->
+        <div class="welcome-message-box">
+          <h2>👋 Message de bienvenue — Votre permis express en 5 jours</h2>
+          <p>
+            Bienvenue sur le portail officiel <strong>Permis Express</strong>. Notre équipe vous accompagne de A à Z pour l'obtention rapide de votre permis en <strong>5 jours</strong> (Permis Voiture, Moto, Poids Lourds, Code de la route, Bateau et VTC). Sélectionnez votre formule, validez votre règlement en ligne et suivez l'avancement avec notre service client disponible 7j/7.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="navigateTo('formules')">Voir les formules permis (5 jours)</button>
+          <button class="btn btn-secondary" onclick="navigateTo('service')">Contacter le Service Client</button>
+          <button class="btn btn-secondary" onclick="navigateTo('avis')">Lire &amp; laisser un avis</button>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Pourquoi choisir Permis Express ?</h2>
+        <p>Une prise en charge complète de votre dossier permis sans attente inutile.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon">⏱️</div>
+          <h3>Obtention Express en 5 Jours</h3>
+          <p>Dès validation de votre dossier et confirmation de votre paiement, nous activons votre procédure accélérée sur 5 jours.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">₿</div>
+          <h3>Paiement Direct &amp; Fiche Pré-remplie</h3>
+          <p>Payez directement sur le site en Bitcoin, cliquez sur « Paiement effectué », ajoutez votre photo et envoyez votre fiche en un clic.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🎧</div>
+          <h3>Service Client Flottant 7j/7</h3>
+          <p>Cliquez sur le bouton <strong>Service Client</strong> en bas à droite ou ouvrez la rubrique dédiée pour nous joindre par WhatsApp, SMS ou appel téléphonique.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 2 : FORMULES & TARIFS ================= -->
+    <section id="page-formules" class="page-view">
+      <div class="section-header">
+        <h1>Nos Formules Permis Express (5 Jours)</h1>
+        <p>Accompagnement complet à l'obtention en 5 jours pour chaque catégorie. Cliquez sur une formule pour lancer votre dossier.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card pricing-card">
+          <div>
+            <span class="pricing-badge">5 jours — Le plus demandé</span>
+            <div class="card-icon">🚗</div>
+            <h3>Permis Voiture (Catégorie B)</h3>
+            <div class="price-tag">800 € <span>TTC</span></div>
+            <ul class="feature-list">
+              <li>Accompagnement obtention en 5 jours</li>
+              <li>Constitution complète du dossier permis</li>
+              <li>Suivi par WhatsApp, SMS et téléphone</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="selectFormula('Permis Voiture — 800 €')">Choisir le Permis Voiture</button>
+        </article>
+
+        <article class="card pricing-card">
+          <div>
+            <span class="pricing-badge">Express 5 jours</span>
+            <div class="card-icon">🏍️</div>
+            <h3>Permis Moto</h3>
+            <div class="price-tag">500 € <span>TTC</span></div>
+            <ul class="feature-list">
+              <li>Accompagnement obtention en 5 jours</li>
+              <li>Validation rapide des étapes administratives</li>
+              <li>Assistance dédiée 7j/7</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="selectFormula('Permis Moto — 500 €')">Choisir le Permis Moto</button>
+        </article>
+
+        <article class="card pricing-card">
+          <div>
+            <span class="pricing-badge">Pro — 5 jours</span>
+            <div class="card-icon">🚛</div>
+            <h3>Permis Poids Lourds</h3>
+            <div class="price-tag">1 100 € <span>TTC</span></div>
+            <ul class="feature-list">
+              <li>Accompagnement obtention en 5 jours</li>
+              <li>Suivi accéléré pour activité professionnelle</li>
+              <li>Gestion administrative intégrale</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="selectFormula('Permis Poids Lourds — 1 100 €')">Choisir Poids Lourds</button>
+        </article>
+
+        <article class="card pricing-card">
+          <div>
+            <div class="card-icon">📘</div>
+            <h3>Code de la Route</h3>
+            <div class="price-tag">200 € <span>TTC</span></div>
+            <ul class="feature-list">
+              <li>Inscription et gestion express du dossier</li>
+              <li>Suivi rapide des résultats</li>
+              <li>Support client par SMS, WhatsApp et tél</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="selectFormula('Code de la Route — 200 €')">Choisir le Code</button>
+        </article>
+
+        <article class="card pricing-card">
+          <div>
+            <span class="pricing-badge">Express 5 jours</span>
+            <div class="card-icon">🚤</div>
+            <h3>Permis Bateau</h3>
+            <div class="price-tag">500 € <span>TTC</span></div>
+            <ul class="feature-list">
+              <li>Accompagnement obtention en 5 jours</li>
+              <li>Démarches simplifiées sans attente</li>
+              <li>Suivi personnalisé jusqu'à délivrance</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="selectFormula('Permis Bateau — 500 €')">Choisir Permis Bateau</button>
+        </article>
+
+        <article class="card pricing-card">
+          <div>
+            <span class="pricing-badge">Express 5 jours</span>
+            <div class="card-icon">🚖</div>
+            <h3>Carte / Formation VTC</h3>
+            <div class="price-tag">500 € <span>TTC</span></div>
+            <ul class="feature-list">
+              <li>Accompagnement obtention en 5 jours</li>
+              <li>Traitement rapide pour démarrer votre activité</li>
+              <li>Assistance dédiée 7j/7</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="selectFormula('VTC — 500 €')">Choisir la formule VTC</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3 : PAIEMENT DIRECT, FICHE PRÉ-REMPLIE & ENVOI WHATSAPP ================= -->
+    <section id="page-commander" class="page-view">
+      <div class="section-header">
+        <h1>Paiement Direct &amp; Confirmation Permis (5 Jours)</h1>
+        <p>Effectuez votre paiement Bitcoin sur le site, cliquez sur « Paiement effectué », ajoutez votre photo puis envoyez la fiche en une seule fois sur WhatsApp.</p>
+      </div>
+
+      <div class="order-layout">
+        <!-- Colonne gauche : Infos client + bouton Paiement effectué -->
+        <div class="card">
+          <h2 style="margin-bottom: 16px; font-size: 1.3rem;">1. Informations &amp; confirmation de paiement</h2>
+
+          <div class="form-group">
+            <label for="client-formula">Formule de permis choisie *</label>
+            <select id="client-formula" class="form-control" onchange="refreshPrefilledSheet()">
+              <option value="Permis Voiture — 800 €">Permis Voiture — 800 € (5 jours)</option>
+              <option value="Permis Moto — 500 €">Permis Moto — 500 € (5 jours)</option>
+              <option value="Permis Poids Lourds — 1 100 €">Permis Poids Lourds — 1 100 € (5 jours)</option>
+              <option value="Code de la Route — 200 €">Code de la Route — 200 €</option>
+              <option value="Permis Bateau — 500 €">Permis Bateau — 500 € (5 jours)</option>
+              <option value="VTC — 500 €">VTC — 500 € (5 jours)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="client-name">Nom et Prénom complets *</label>
+            <input type="text" id="client-name" class="form-control" placeholder="Ex. : Lucas Martin" oninput="refreshPrefilledSheet()" />
+          </div>
+
+          <div class="form-group">
+            <label for="client-phone">Numéro WhatsApp / Téléphone *</label>
+            <input type="tel" id="client-phone" class="form-control" placeholder="+33 6 00 00 00 00" oninput="refreshPrefilledSheet()" />
+          </div>
+
+          <div class="form-group">
+            <label for="client-txid">Référence / TXID Bitcoin (optionnel)</label>
+            <input type="text" id="client-txid" class="form-control" placeholder="Collez la référence de transaction si disponible" oninput="refreshPrefilledSheet()" />
+          </div>
+
+          <button type="button" class="btn btn-success" style="width: 100%;" onclick="prepareConfirmationSheet()">
+            ✓ Paiement effectué — Pré-remplir ma fiche
+          </button>
+
+          <div id="payment-warning" style="color: #fca5a5; font-size: 0.88rem; margin-top: 10px; min-height: 20px;"></div>
+
+          <!-- Fiche pré-remplie + photo + envoi unique WhatsApp -->
+          <div class="confirmation-sheet" id="confirmation-sheet">
+            <span class="sheet-badge">✓ Paiement déclaré effectué — Fiche pré-remplie</span>
+            <h3 style="margin-bottom: 6px; font-size: 1.15rem;">Fiche récapitulative de confirmation</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+              Vérifiez vos informations, ajoutez votre photo de confirmation puis cliquez une seule fois sur le bouton d'envoi WhatsApp.
+            </p>
+
+            <div class="sheet-grid">
+              <div class="sheet-item">
+                <span>Client</span>
+                <strong id="sheet-name">—</strong>
+              </div>
+              <div class="sheet-item">
+                <span>Formule (Délai 5 jours)</span>
+                <strong id="sheet-formula">—</strong>
+              </div>
+              <div class="sheet-item">
+                <span>Téléphone</span>
+                <strong id="sheet-phone">—</strong>
+              </div>
+              <div class="sheet-item">
+                <span>Statut paiement</span>
+                <strong style="color: var(--success);">Paiement effectué (BTC)</strong>
+              </div>
+              <div class="sheet-item" style="grid-column: 1 / -1;">
+                <span>Adresse Bitcoin &amp; TXID</span>
+                <strong style="font-size: 0.82rem; word-break: break-all;" id="sheet-btc">—</strong>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="payment-photo">2. Ajouter une photo de confirmation (capture paiement / reçu) *</label>
+              <input
+                type="file"
+                id="payment-photo"
+                class="form-control"
+                accept="image/*"
+                onchange="handlePhotoSelected(event)"
+              />
+              <div class="photo-preview-box" id="photo-preview-box">
+                <div style="font-size: 0.86rem; color: var(--success); font-weight: 600;" id="photo-file-name"></div>
+                <img id="photo-preview-img" alt="Aperçu de la photo de confirmation" />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="send-whatsapp-once-btn"
+              class="btn btn-whatsapp"
+              style="width: 100%;"
+              onclick="sendSingleWhatsappNotification()"
+            >
+              📲 Envoyer une fois sur WhatsApp avec confirmation
+            </button>
+
+            <div id="whatsapp-sent-note" style="margin-top: 12px; font-size: 0.88rem; color: #6ee7b7;"></div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Paiement Bitcoin direct sur le site -->
+        <aside class="btc-box">
+          <div class="btc-header">₿ Effectuer le paiement ici (Bitcoin)</div>
+          <h3 style="margin-bottom: 8px;">Adresse Bitcoin officielle Permis Express</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Envoyez le montant correspondant à votre formule directement sur cette adresse avant de cliquer sur « Paiement effectué ».
+          </p>
+
+          <div class="qr-wrapper">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=bitcoin:bc1qqvna5r4hz8wvqhdx7sm3n06scr0v5l2uukvzxm"
+              alt="QR Code paiement Bitcoin Permis Express"
+            />
+          </div>
+
+          <div class="btc-address-box" id="btc-address">bc1qqvna5r4hz8wvqhdx7sm3n06scr0v5l2uukvzxm</div>
+
+          <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="copyBtcAddress()">
+            📋 Copier l'adresse Bitcoin
+          </button>
+          <div class="copy-feedback" id="copy-feedback"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 4 : AVIS CLIENTS & FAQ (LAISSER UN AVIS EN BAS) ================= -->
+    <section id="page-avis" class="page-view">
+      <div class="section-header">
+        <h1>Avis Clients &amp; Questions Fréquentes</h1>
+        <p>Découvrez les retours de nos clients accompagnés pour leur permis en 5 jours.</p>
+      </div>
+
+      <!-- Liste des avis clients en haut -->
+      <div class="grid-3" id="reviews-list">
+        <article class="card">
+          <div class="stars">★★★★★</div>
+          <p>« Accompagnement au top pour mon permis en 5 jours ! Le service client répond aussi bien par SMS que sur WhatsApp. »</p>
+          <div class="review-author">Karim B.<span>Permis Voiture — Paris</span></div>
+        </article>
+        <article class="card">
+          <div class="stars">★★★★★</div>
+          <p>« Paiement Bitcoin simple avec le QR code, fiche claire et accompagnement sérieux pour mon permis moto en 5 jours. »</p>
+          <div class="review-author">Lucas M.<span>Permis Moto — Lyon</span></div>
+        </article>
+        <article class="card">
+          <div class="stars">★★★★★</div>
+          <p>« Service très professionnel pour ma formule VTC. Équipe disponible par téléphone et WhatsApp jusqu'à la finalisation. »</p>
+          <div class="review-author">Sarah D.<span>Formule VTC — Île-de-France</span></div>
+        </article>
+      </div>
+
+      <!-- FAQ -->
+      <div class="section-header" style="margin-top: 24px;">
+        <h2>Questions Fréquentes (FAQ)</h2>
+      </div>
+
+      <div class="faq-item">
+        <h3>Comment fonctionne l'accompagnement à l'obtention du permis express en 5 jours ?</h3>
+        <p>Une fois votre formule sélectionnée et votre paiement confirmé via la fiche pré-remplie avec photo, votre dossier est traité en priorité avec un suivi complet sur 5 jours.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Comment contacter le service client ?</h3>
+        <p>Cliquez sur le bouton flottant <strong>Service Client</strong> en bas à droite de votre écran pour choisir entre <strong>WhatsApp</strong>, <strong>SMS</strong> ou <strong>appel téléphonique</strong> au <strong>+33 7 57 75 28 09</strong>.</p>
+      </div>
+
+      <!-- Section Laisser un avis EN BAS de la page Avis -->
+      <div class="leave-review-section">
+        <div style="text-align: center; margin-bottom: 18px;">
+          <button type="button" class="btn btn-primary" onclick="toggleLeaveReviewForm()">
+            ✍️ Laisser un avis
+          </button>
+        </div>
+
+        <div class="card" id="leave-review-card" style="display: none;">
+          <h2 style="margin-bottom: 14px; font-size: 1.25rem;">Laisser votre avis sur Permis Express</h2>
+          <form id="review-form">
+            <div class="form-group">
+              <label for="review-name">Votre prénom / nom *</label>
+              <input type="text" id="review-name" class="form-control" placeholder="Ex. : Sophie L." required />
+            </div>
+
+            <div class="form-group">
+              <label for="review-formula">Formule concernée *</label>
+              <select id="review-formula" class="form-control">
+                <option value="Permis Voiture (800 €)">Permis Voiture (800 €)</option>
+                <option value="Permis Moto (500 €)">Permis Moto (500 €)</option>
+                <option value="Permis Poids Lourds (1 100 €)">Permis Poids Lourds (1 100 €)</option>
+                <option value="Code de la Route (200 €)">Code de la Route (200 €)</option>
+                <option value="Permis Bateau (500 €)">Permis Bateau (500 €)</option>
+                <option value="VTC (500 €)">VTC (500 €)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="review-rating">Note *</label>
+              <select id="review-rating" class="form-control">
+                <option value="5">★★★★★ (5/5 — Excellent)</option>
+                <option value="4">★★★★☆ (4/5 — Très bien)</option>
+                <option value="3">★★★☆☆ (3/5 — Bien)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="review-comment">Votre commentaire *</label>
+              <textarea id="review-comment" class="form-control" rows="3" placeholder="Partagez votre expérience avec Permis Express..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Publier mon avis et notifier sur WhatsApp
+            </button>
+            <div id="review-whatsapp-action" style="margin-top: 12px;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 5 : SERVICE CLIENT ================= -->
+    <section id="page-service" class="page-view">
+      <div class="section-header">
+        <h1>Service Client Permis Express</h1>
+        <p>Une assistance dédiée 7j/7 pour répondre à vos questions et suivre l'obtention de votre permis en 5 jours.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon">💬</div>
+          <h3>WhatsApp Direct</h3>
+          <p>Échangez rapidement avec <strong>Thomas Bernard</strong> au <strong>+33 7 57 75 28 09</strong> pour le suivi de votre dossier.</p>
+          <div class="support-channels">
+            <a
+              class="btn btn-whatsapp"
+              style="width: 100%;"
+              href="https://wa.me/33757752809?text=Bonjour%20Service%20Client%20Permis%20Express%2C%20j'ai%20besoin%20d'aide%20pour%20mon%20permis%20en%205%20jours."
+              target="_blank"
+              rel="noopener"
+            >
+              Ouvrir WhatsApp
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">✉️</div>
+          <h3>SMS &amp; E-mail</h3>
+          <p>Envoyez un SMS au <strong>+33 7 57 75 28 09</strong> ou écrivez à <strong>mrjizrel33@gmail.com</strong>.</p>
+          <div class="support-channels">
+            <a
+              class="btn btn-sms"
+              style="width: 100%;"
+              href="sms:+33757752809?body=Bonjour%20Service%20Client%20Permis%20Express%2C%20je%20souhaite%20des%20renseignements%20sur%20le%20permis%20en%205%20jours."
+            >
+              Envoyer un SMS
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">📞</div>
+          <h3>Appel Téléphonique</h3>
+          <p>Contactez directement notre conseiller au <strong>+33 7 57 75 28 09</strong> ou passez au <strong>15 Avenue de la République, 75011 Paris</strong>.</p>
+          <div class="support-channels">
+            <a
+              class="btn btn-call"
+              style="width: 100%;"
+              href="tel:+33757752809"
+            >
+              Appeler le +33 7 57 75 28 09
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 6 : MENTIONS LÉGALES & CONFIDENTIALITÉ ================= -->
+    <section id="page-mentions" class="page-view">
+      <div class="section-header">
+        <h1>Mentions Légales &amp; Confidentialité</h1>
+        <p>Informations officielles relatives à Permis Express et à la protection de vos données.</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 24px;">
+        <h2 style="margin-bottom: 14px; color: var(--primary);">Mentions Légales</h2>
+        <p style="margin-bottom: 10px;"><strong>Nom du service :</strong> Permis Express</p>
+        <p style="margin-bottom: 10px;"><strong>Responsable de publication :</strong> Thomas Bernard</p>
+        <p style="margin-bottom: 10px;"><strong>Adresse :</strong> 15 Avenue de la République, 75011 Paris, France</p>
+        <p style="margin-bottom: 10px;"><strong>Adresse e-mail :</strong> mrjizrel33@gmail.com</p>
+        <p><strong>Service Client (WhatsApp / SMS / Téléphone) :</strong> +33 7 57 75 28 09</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom: 14px; color: var(--primary);">Politique de Confidentialité</h2>
+        <p style="margin-bottom: 12px;">
+          Les informations saisies sur la fiche de confirmation, le service client ou le formulaire d'avis servent uniquement au traitement de votre dossier de permis et à la relation client.
+        </p>
+        <p>
+          Permis Express ne revend ni ne cède vos données personnelles à des tiers. Pour toute demande relative à vos données, contactez <strong>mrjizrel33@gmail.com</strong> ou <strong>+33 7 57 75 28 09</strong>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOUTON FLOTTANT SERVICE CLIENT (WHATSAPP / SMS / TÉLÉPHONE) -->
+  <div class="floating-support-wrapper" id="floating-support-wrapper">
+    <div class="floating-support-panel" id="floating-support-panel" role="dialog" aria-label="Moyens de contact Service Client">
+      <div class="floating-panel-header">
+        <strong>🎧 Service Client (7j/7)</strong>
+        <button type="button" class="floating-close-btn" aria-label="Fermer" onclick="closeFloatingSupport()">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">
+        Choisissez votre moyen de contact direct avec <strong>Thomas Bernard</strong> (+33 7 57 75 28 09) :
+      </p>
+      <a
+        class="btn btn-whatsapp"
+        style="width: 100%; padding: 11px;"
+        href="https://wa.me/33757752809?text=Bonjour%20Service%20Client%20Permis%20Express%2C%20j'ai%20besoin%20d'aide%20pour%20mon%20permis%20en%205%20jours."
+        target="_blank"
+        rel="noopener"
+      >
+        💬 Contacter par WhatsApp
+      </a>
+      <a
+        class="btn btn-sms"
+        style="width: 100%; padding: 11px;"
+        href="sms:+33757752809?body=Bonjour%20Service%20Client%20Permis%20Express%2C%20je%20souhaite%20des%20renseignements%20sur%20le%20permis%20en%205%20jours."
+      >
+        ✉️ Envoyer un SMS
+      </a>
+      <a
+        class="btn btn-call"
+        style="width: 100%; padding: 11px;"
+        href="tel:+33757752809"
+      >
+        📞 Appeler le +33 7 57 75 28 09
+      </a>
+    </div>
+
+    <button
+      type="button"
+      class="floating-support-btn"
+      id="floating-support-btn"
+      aria-expanded="false"
+      onclick="toggleFloatingSupport(event)"
+    >
+      <span>🎧</span>
+      <span>Service Client</span>
+    </button>
+  </div>
+
+  <!-- PIED DE PAGE -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--text-main);">Permis Express</strong> — Accompagnement permis express en 5 jours<br />
+        <span>15 Avenue de la République, 75011 Paris | WhatsApp / SMS / Tél : +33 7 57 75 28 09</span>
+      </div>
+      <div class="footer-links">
+        <a onclick="navigateTo('accueil')">Accueil</a>
+        <a onclick="navigateTo('formules')">Formules Permis</a>
+        <a onclick="navigateTo('avis')">Avis &amp; FAQ</a>
+        <a onclick="navigateTo('service')">Service Client</a>
+        <a onclick="navigateTo('mentions')">Mentions Légales</a>
+        <a onclick="navigateTo('commander')">Commander</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PHONE_RAW = "+33757752809";
+    const WHATSAPP_NUMBER = "33757752809";
+    const BTC_ADDRESS = "bc1qqvna5r4hz8wvqhdx7sm3n06scr0v5l2uukvzxm";
+
+    /* =========================================================================
+       GESTION DU MENU À 3 POINTS
+       ========================================================================= */
+    const dotsBtn = document.getElementById("dots-menu-btn");
+    const dotsDropdown = document.getElementById("dots-dropdown");
+    const currentPageLabel = document.getElementById("current-page-label");
+
+    const PAGE_LABELS = {
+      accueil: "Accueil",
+      formules: "Formules Permis",
+      avis: "Avis & FAQ",
+      service: "Service Client",
+      mentions: "Mentions Légales",
+      commander: "Commander"
+    };
+
+    function toggleMenu(event) {
+      if (event) event.stopPropagation();
+      const isOpen = dotsDropdown.classList.toggle("open");
+      dotsBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    function closeMenu() {
+      dotsDropdown.classList.remove("open");
+      dotsBtn.setAttribute("aria-expanded", "false");
+    }
+
+    /* =========================================================================
+       GESTION DU BOUTON FLOTTANT SERVICE CLIENT
+       ========================================================================= */
+    const floatingPanel = document.getElementById("floating-support-panel");
+    const floatingBtn = document.getElementById("floating-support-btn");
+
+    function toggleFloatingSupport(event) {
+      if (event) event.stopPropagation();
+      const isOpen = floatingPanel.classList.toggle("open");
+      floatingBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    function closeFloatingSupport() {
+      floatingPanel.classList.remove("open");
+      floatingBtn.setAttribute("aria-expanded", "false");
+    }
+
+    document.addEventListener("click", (event) => {
+      const menuWrapper = document.getElementById("menu-wrapper");
+      if (menuWrapper && !menuWrapper.contains(event.target)) {
+        closeMenu();
+      }
+      const supportWrapper = document.getElementById("floating-support-wrapper");
+      if (supportWrapper && !supportWrapper.contains(event.target)) {
+        closeFloatingSupport();
+      }
+    });
+
+    /* =========================================================================
+       ANIMATION DE CHARGEMENT : 10 SECONDES À L'ENTRÉE / 2 SECONDES ENTRE PAGES
+       ========================================================================= */
+    const loaderOverlay = document.getElementById("loader-overlay");
+    const progressFill = document.getElementById("progress-fill");
+    const loaderPercent = document.getElementById("loader-percent");
+    const loaderMessage = document.getElementById("loader-message");
+    let loaderTimer = null;
+
+    function runLoader(durationMs, message, callback) {
+      if (loaderTimer) clearInterval(loaderTimer);
+
+      loaderMessage.textContent = message;
+      progressFill.style.width = "0%";
+      loaderPercent.textContent = "0%";
+      loaderOverlay.classList.remove("hidden");
+
+      const startTime = Date.now();
+      loaderTimer = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(100, Math.round((elapsed / durationMs) * 100));
+        progressFill.style.width = progress + "%";
+        loaderPercent.textContent = progress + "%";
+
+        if (elapsed >= durationMs) {
+          clearInterval(loaderTimer);
+          loaderTimer = null;
+          setTimeout(() => {
+            loaderOverlay.classList.add("hidden");
+            if (typeof callback === "function") callback();
+          }, 150);
+        }
+      }, 40);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      runLoader(10000, "Bienvenue sur Permis Express — Votre permis en 5 jours...");
+      renderSavedReviews();
+    });
+
+    /* =========================================================================
+       NAVIGATION ENTRE LES PAGES AVEC ANIMATION DE 2 SECONDES (2 000 ms)
+       ========================================================================= */
+    function switchPageContent(pageId) {
+      document.querySelectorAll(".page-view").forEach((section) => {
+        section.classList.remove("active");
+      });
+      document.querySelectorAll("#dots-dropdown a").forEach((link) => {
+        link.classList.remove("active");
+      });
+
+      const targetSection = document.getElementById("page-" + pageId);
+      const targetNav = document.getElementById("nav-" + pageId);
+
+      if (targetSection) targetSection.classList.add("active");
+      if (targetNav) targetNav.classList.add("active");
+      if (currentPageLabel && PAGE_LABELS[pageId]) {
+        currentPageLabel.textContent = PAGE_LABELS[pageId];
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function navigateTo(pageId) {
+      closeMenu();
+      const currentActive = document.querySelector(".page-view.active");
+      if (currentActive && currentActive.id === "page-" + pageId) return;
+
+      runLoader(2000, "Chargement de la page...", () => {
+        switchPageContent(pageId);
+      });
+    }
+
+    function selectFormula(formulaValue) {
+      const selectEl = document.getElementById("client-formula");
+      if (selectEl) selectEl.value = formulaValue;
+      refreshPrefilledSheet();
+      navigateTo("commander");
+    }
+
+    /* =========================================================================
+       PAIEMENT BITCOIN, FICHE PRÉ-REMPLIE, PHOTO & ENVOI UNIQUE WHATSAPP
+       ========================================================================= */
+    let selectedPhotoName = "";
+    let hasSentWhatsappOnce = false;
+
+    function copyBtcAddress() {
+      const feedback = document.getElementById("copy-feedback");
+      navigator.clipboard.writeText(BTC_ADDRESS).then(() => {
+        feedback.textContent = "✓ Adresse Bitcoin copiée dans le presse-papiers !";
+        setTimeout(() => { feedback.textContent = ""; }, 4000);
+      }).catch(() => {
+        feedback.textContent = "Sélectionnez et copiez l'adresse manuellement.";
+      });
+    }
+
+    function prepareConfirmationSheet() {
+      const name = document.getElementById("client-name").value.trim();
+      const phone = document.getElementById("client-phone").value.trim();
+      const warningEl = document.getElementById("payment-warning");
+
+      if (!name || !phone) {
+        warningEl.textContent = "Veuillez renseigner votre nom complet et votre numéro WhatsApp avant de confirmer votre paiement.";
+        return;
+      }
+
+      warningEl.textContent = "";
+      hasSentWhatsappOnce = false;
+      document.getElementById("whatsapp-sent-note").textContent = "";
+      const sendBtn = document.getElementById("send-whatsapp-once-btn");
+      sendBtn.disabled = false;
+      sendBtn.textContent = "📲 Envoyer une fois sur WhatsApp avec confirmation";
+
+      refreshPrefilledSheet();
+      const sheet = document.getElementById("confirmation-sheet");
+      sheet.classList.add("active");
+      sheet.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function refreshPrefilledSheet() {
+      const sheet = document.getElementById("confirmation-sheet");
+      if (!sheet || !sheet.classList.contains("active")) return;
+
+      const formula = document.getElementById("client-formula").value;
+      const name = document.getElementById("client-name").value.trim() || "—";
+      const phone = document.getElementById("client-phone").value.trim() || "—";
+      const txid = document.getElementById("client-txid").value.trim();
+
+      document.getElementById("sheet-name").textContent = name;
+      document.getElementById("sheet-formula").textContent = formula;
+      document.getElementById("sheet-phone").textContent = phone;
+      document.getElementById("sheet-btc").textContent =
+        txid ? `${BTC_ADDRESS} | TXID : ${txid}` : BTC_ADDRESS;
+    }
+
+    function handlePhotoSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      const previewBox = document.getElementById("photo-preview-box");
+      const fileNameEl = document.getElementById("photo-file-name");
+      const previewImg = document.getElementById("photo-preview-img");
+
+      if (!file) {
+        selectedPhotoName = "";
+        previewBox.classList.remove("active");
+        return;
+      }
+
+      selectedPhotoName = file.name;
+      fileNameEl.textContent = "✓ Photo prête pour confirmation : " + file.name;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        previewImg.src = e.target.result;
+        previewBox.classList.add("active");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function sendSingleWhatsappNotification() {
+      if (hasSentWhatsappOnce) {
+        document.getElementById("whatsapp-sent-note").textContent =
+          "✓ Cette fiche a déjà été transmise sur WhatsApp.";
+        return;
+      }
+
+      const formula = document.getElementById("client-formula").value;
+      const name = document.getElementById("client-name").value.trim() || "Client";
+      const phone = document.getElementById("client-phone").value.trim() || "Non précisé";
+      const txid = document.getElementById("client-txid").value.trim() || "Non renseigné";
+      const photoInfo = selectedPhotoName
+        ? `Photo ajoutée sur le site : ${selectedPhotoName} (à joindre dans la discussion)`
+        : "Aucune photo sélectionnée sur le site";
+
+      const message = encodeURIComponent(
+        `Bonjour Permis Express,\n` +
+        `Je confirme que mon PAIEMENT BITCOIN EST EFFECTUÉ sur le site (Accompagnement 5 jours) :\n` +
+        `• Client : ${name}\n` +
+        `• Formule : ${formula}\n` +
+        `• Téléphone : ${phone}\n` +
+        `• Adresse BTC : ${BTC_ADDRESS}\n` +
+        `• TXID : ${txid}\n` +
+        `• Confirmation photo : ${photoInfo}`
+      );
+
+      hasSentWhatsappOnce = true;
+      const sendBtn = document.getElementById("send-whatsapp-once-btn");
+      sendBtn.disabled = true;
+      sendBtn.textContent = "✓ Fiche envoyée sur WhatsApp";
+
+      document.getElementById("whatsapp-sent-note").innerHTML =
+        `✓ Fiche transmise sur WhatsApp. Pensez à joindre votre photo (<strong>${selectedPhotoName || "capture de paiement"}</strong>) dans WhatsApp si ce n'est pas déjà fait.`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener");
+    }
+
+    /* =========================================================================
+       AVIS CLIENTS (BOUTON EN BAS DE LA PAGE AVIS + WHATSAPP)
+       ========================================================================= */
+    const STORAGE_KEY = "permis_express_reviews_v1";
+
+    function toggleLeaveReviewForm() {
+      const card = document.getElementById("leave-review-card");
+      if (!card) return;
+      const isHidden = card.style.display === "none" || card.style.display === "";
+      card.style.display = isHidden ? "block" : "none";
+      if (isHidden) {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function appendReviewCard(review, prepend = false) {
+      const list = document.getElementById("reviews-list");
+      const ratingNum = parseInt(review.rating, 10) || 5;
+      const starsStr = "★".repeat(ratingNum) + "☆".repeat(Math.max(0, 5 - ratingNum));
+
+      const article = document.createElement("article");
+      article.className = "card";
+      article.innerHTML = `
+        <div class="stars">${starsStr}</div>
+        <p>« ${escapeHtml(review.comment)} »</p>
+        <div class="review-author">${escapeHtml(review.name)}<span>${escapeHtml(review.formula)}</span></div>
+      `;
+
+      if (prepend && list.firstChild) {
+        list.insertBefore(article, list.firstChild);
+      } else {
+        list.appendChild(article);
+      }
+    }
+
+    function renderSavedReviews() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        saved.forEach((rev) => appendReviewCard(rev, true));
+      } catch (e) {
+        // Ignorer si le stockage local est indisponible
+      }
+    }
+
+    document.getElementById("review-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("review-name").value.trim();
+      const formula = document.getElementById("review-formula").value;
+      const rating = document.getElementById("review-rating").value;
+      const comment = document.getElementById("review-comment").value.trim();
+
+      if (!name || !comment) return;
+
+      const newReview = { name, formula, rating, comment };
+      appendReviewCard(newReview, true);
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        saved.unshift(newReview);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      } catch (e) {
+        // Ignorer si le stockage local est indisponible
+      }
+
+      const waMsg = encodeURIComponent(
+        `Bonjour Permis Express,\nNouvel avis client déposé sur le site :\n` +
+        `• Nom : ${name}\n` +
+        `• Formule : ${formula}\n` +
+        `• Note : ${rating}/5 étoiles\n` +
+        `• Avis : ${comment}`
+      );
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`;
+
+      document.getElementById("review-whatsapp-action").innerHTML = `
+        <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width: 100%;">
+          📲 Envoyer la notification d'avis sur WhatsApp
+        </a>
+      `;
+
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
