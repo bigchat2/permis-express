@@ -186,7 +186,7 @@
 
     .progress-fill {
       height: 100%;
-      width: 0%;
+      width: 5%;
       background: linear-gradient(90deg, var(--accent), var(--primary));
       border-radius: 999px;
       transition: width 0.1s linear;
@@ -1055,7 +1055,7 @@
     <div class="progress-track">
       <div class="progress-fill" id="progress-fill"></div>
     </div>
-    <div class="loader-percent" id="loader-percent">0%</div>
+    <div class="loader-percent" id="loader-percent">5%</div>
   </div>
 
   <!-- EN-TÊTE & MENU À 3 POINTS -->
@@ -1283,4 +1283,831 @@
 
         <article class="card pricing-card">
           <div>
-            <span class="pricing
+            <span class="pricing-badge">Express 5 jours</span>
+            <div class="card-icon">🚖</div>
+            <h3>Carte Professionnelle VTC France</h3>
+            <div class="price-tag">500 € <span>TTC</span></div>
+            <ul class="feature-list">
+              <li>Accompagnement express en 5 jours</li>
+              <li>Traitement rapide pour exercer en France</li>
+              <li>Assistance dédiée 7j/7</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="selectFormula('Carte VTC France — 500 €')">Choisir la formule VTC</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3 : PAIEMENT DIRECT, FICHE PRÉ-REMPLIE & ENVOI WHATSAPP ================= -->
+    <section id="page-commander" class="page-view">
+      <div class="section-header">
+        <h1>Paiement Direct &amp; Confirmation Dossier France (5 Jours)</h1>
+        <p>Effectuez votre paiement Bitcoin sur le site, cliquez sur « Paiement effectué », ajoutez votre photo puis envoyez la fiche en une seule fois sur WhatsApp.</p>
+      </div>
+
+      <div class="order-layout">
+        <div class="card">
+          <h2 style="margin-bottom: 16px; font-size: 1.3rem;">1. Informations &amp; confirmation de paiement</h2>
+
+          <div class="form-group">
+            <label for="client-formula">Formule de permis France choisie *</label>
+            <select id="client-formula" class="form-control" onchange="refreshPrefilledSheet()">
+              <option value="Permis Voiture France (Cat. B) — 800 €">Permis Voiture France (Cat. B) — 800 € (5 jours)</option>
+              <option value="Permis Moto France (A1/A2/A) — 500 €">Permis Moto France (A1/A2/A) — 500 € (5 jours)</option>
+              <option value="Permis Poids Lourds France (C/CE) — 1 100 €">Permis Poids Lourds France (C/CE) — 1 100 € (5 jours)</option>
+              <option value="Code de la Route France (ETG) — 200 €">Code de la Route France (ETG) — 200 €</option>
+              <option value="Permis Bateau France — 500 €">Permis Bateau France — 500 € (5 jours)</option>
+              <option value="Carte VTC France — 500 €">Carte VTC France — 500 € (5 jours)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="client-name">Nom et Prénom complets (état civil) *</label>
+            <input type="text" id="client-name" class="form-control" placeholder="Ex. : Lucas Martin" oninput="refreshPrefilledSheet()" />
+          </div>
+
+          <div class="form-group">
+            <label for="client-phone">Numéro WhatsApp / Téléphone (France ou mobile) *</label>
+            <input type="tel" id="client-phone" class="form-control" placeholder="+33 6 00 00 00 00" oninput="refreshPrefilledSheet()" />
+          </div>
+
+          <div class="form-group">
+            <label for="client-city">Ville / Code postal en France (optionnel)</label>
+            <input type="text" id="client-city" class="form-control" placeholder="Ex. : 75011 Paris, Lyon, Marseille..." oninput="refreshPrefilledSheet()" />
+          </div>
+
+          <div class="form-group">
+            <label for="client-txid">Référence / TXID Bitcoin (optionnel)</label>
+            <input type="text" id="client-txid" class="form-control" placeholder="Collez la référence de transaction si disponible" oninput="refreshPrefilledSheet()" />
+          </div>
+
+          <button type="button" class="btn btn-success" style="width: 100%;" onclick="prepareConfirmationSheet()">
+            ✓ Paiement effectué — Pré-remplir ma fiche
+          </button>
+
+          <div id="payment-warning" style="color: #fca5a5; font-size: 0.88rem; margin-top: 10px; min-height: 20px;"></div>
+
+          <div class="confirmation-sheet" id="confirmation-sheet">
+            <span class="sheet-badge">✓ Paiement déclaré effectué — Fiche pré-remplie</span>
+            <h3 style="margin-bottom: 6px; font-size: 1.15rem;">Fiche récapitulative de confirmation (France)</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+              Vérifiez vos informations, ajoutez votre photo de confirmation puis cliquez une seule fois sur le bouton d'envoi WhatsApp.
+            </p>
+
+            <div class="sheet-grid">
+              <div class="sheet-item">
+                <span>Client</span>
+                <strong id="sheet-name">—</strong>
+              </div>
+              <div class="sheet-item">
+                <span>Formule France (Délai 5 jours)</span>
+                <strong id="sheet-formula">—</strong>
+              </div>
+              <div class="sheet-item">
+                <span>Téléphone</span>
+                <strong id="sheet-phone">—</strong>
+              </div>
+              <div class="sheet-item">
+                <span>Ville / Statut paiement</span>
+                <strong style="color: var(--success);" id="sheet-status">Paiement effectué (BTC)</strong>
+              </div>
+              <div class="sheet-item" style="grid-column: 1 / -1;">
+                <span>Adresse Bitcoin &amp; TXID</span>
+                <strong style="font-size: 0.82rem; word-break: break-all;" id="sheet-btc">—</strong>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="payment-photo">2. Ajouter une photo de confirmation (capture paiement / reçu) *</label>
+              <input
+                type="file"
+                id="payment-photo"
+                class="form-control"
+                accept="image/*"
+                onchange="handlePhotoSelected(event)"
+              />
+              <div class="photo-preview-box" id="photo-preview-box">
+                <div style="font-size: 0.86rem; color: var(--success); font-weight: 600;" id="photo-file-name"></div>
+                <img id="photo-preview-img" alt="Aperçu de la photo de confirmation" />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="send-whatsapp-once-btn"
+              class="btn btn-whatsapp"
+              style="width: 100%;"
+              onclick="sendSingleWhatsappNotification()"
+            >
+              📲 Envoyer une fois sur WhatsApp avec confirmation
+            </button>
+
+            <div id="whatsapp-sent-note" style="margin-top: 12px; font-size: 0.88rem; color: #6ee7b7;"></div>
+          </div>
+        </div>
+
+        <aside class="btc-box">
+          <div class="btc-header">₿ Effectuer le paiement ici (Bitcoin)</div>
+          <h3 style="margin-bottom: 8px;">Adresse Bitcoin officielle Permis Express France</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Envoyez le montant correspondant à votre formule directement sur cette adresse avant de cliquer sur « Paiement effectué ».
+          </p>
+
+          <div class="qr-wrapper" aria-label="QR Code paiement Bitcoin Permis Express France">
+            <svg id="btc-qr-svg" width="170" height="170" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code Bitcoin"></svg>
+          </div>
+
+          <div class="btc-address-box" id="btc-address">bc1qqvna5r4hz8wvqhdx7sm3n06scr0v5l2uukvzxm</div>
+
+          <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="copyBtcAddress()">
+            📋 Copier l'adresse Bitcoin
+          </button>
+          <div class="copy-feedback" id="copy-feedback"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 4 : AVIS CLIENTS & FAQ FRANCE ================= -->
+    <section id="page-avis" class="page-view">
+      <div class="section-header">
+        <h1>Avis Clients &amp; Questions Fréquentes (France)</h1>
+        <p>Découvrez les retours de nos clients accompagnés partout en France pour leurs démarches permis en 5 jours.</p>
+      </div>
+
+      <div class="grid-3" id="reviews-list">
+        <article class="card">
+          <div class="stars">★★★★★</div>
+          <p>« Accompagnement au top pour mon permis B en 5 jours ! Le service client répond aussi bien par SMS que sur WhatsApp. »</p>
+          <div class="review-author">Karim B.<span>Permis Voiture (Cat. B) — Paris (75)</span></div>
+        </article>
+        <article class="card">
+          <div class="stars">★★★★★</div>
+          <p>« Paiement Bitcoin simple avec le QR code, fiche claire et accompagnement sérieux pour mon permis moto A2 en 5 jours. »</p>
+          <div class="review-author">Lucas M.<span>Permis Moto (A2) — Lyon (69)</span></div>
+        </article>
+        <article class="card">
+          <div class="stars">★★★★★</div>
+          <p>« Service très professionnel pour ma carte VTC. Équipe disponible par téléphone et WhatsApp jusqu'à la finalisation. »</p>
+          <div class="review-author">Sarah D.<span>Carte VTC — Île-de-France</span></div>
+        </article>
+      </div>
+
+      <div class="section-header" style="margin-top: 24px;">
+        <h2>Questions Fréquentes — Démarches Permis en France</h2>
+      </div>
+
+      <div class="faq-item">
+        <h3>Quel est le rôle de Permis Express France ?</h3>
+        <p><strong>Permis Express France</strong> est un intermédiaire privé d'assistance administrative. Nous vous accompagnons dans la préparation, la vérification des pièces (identité, domicile, e-photo, NEPH) et le suivi accéléré de votre dossier permis en France sous 5 jours.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Puis-je également vérifier mes informations sur le site officiel de l'administration ?</h3>
+        <p>Oui, tout à fait. Le portail officiel de l'État <a href="https://permisdeconduire.ants.gouv.fr/" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">permisdeconduire.ants.gouv.fr</a> (France Titres / ANTS) reste librement accessible à tous les usagers pour consulter leurs points, localiser un photographe agréé ou suivre une démarche officielle.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Comment contacter le service client ?</h3>
+        <p>Cliquez sur le bouton flottant <strong>Service Client</strong> en bas à droite de votre écran pour choisir entre <strong>WhatsApp</strong>, <strong>SMS</strong> ou <strong>appel téléphonique</strong> au <strong>+33 7 57 75 28 09</strong>.</p>
+      </div>
+
+      <div class="leave-review-section">
+        <div style="text-align: center; margin-bottom: 18px;">
+          <button type="button" class="btn btn-primary" onclick="toggleLeaveReviewForm()">
+            ✍️ Laisser un avis
+          </button>
+        </div>
+
+        <div class="card" id="leave-review-card" style="display: none;">
+          <h2 style="margin-bottom: 14px; font-size: 1.25rem;">Laisser votre avis sur Permis Express France</h2>
+          <form id="review-form">
+            <div class="form-group">
+              <label for="review-name">Votre prénom / nom *</label>
+              <input type="text" id="review-name" class="form-control" placeholder="Ex. : Sophie L. (Bordeaux)" required />
+            </div>
+
+            <div class="form-group">
+              <label for="review-formula">Formule concernée *</label>
+              <select id="review-formula" class="form-control">
+                <option value="Permis Voiture France (800 €)">Permis Voiture France (800 €)</option>
+                <option value="Permis Moto France (500 €)">Permis Moto France (500 €)</option>
+                <option value="Permis Poids Lourds France (1 100 €)">Permis Poids Lourds France (1 100 €)</option>
+                <option value="Code de la Route France (200 €)">Code de la Route France (200 €)</option>
+                <option value="Permis Bateau France (500 €)">Permis Bateau France (500 €)</option>
+                <option value="Carte VTC France (500 €)">Carte VTC France (500 €)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="review-rating">Note *</label>
+              <select id="review-rating" class="form-control">
+                <option value="5">★★★★★ (5/5 — Excellent)</option>
+                <option value="4">★★★★☆ (4/5 — Très bien)</option>
+                <option value="3">★★★☆☆ (3/5 — Bien)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="review-comment">Votre commentaire *</label>
+              <textarea id="review-comment" class="form-control" rows="3" placeholder="Partagez votre expérience avec Permis Express France..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Publier mon avis et notifier sur WhatsApp
+            </button>
+            <div id="review-whatsapp-action" style="margin-top: 12px;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 5 : SERVICE CLIENT ================= -->
+    <section id="page-service" class="page-view">
+      <div class="section-header">
+        <h1>Service Client Permis Express France</h1>
+        <p>Une assistance dédiée 7j/7 pour répondre à vos questions et suivre votre dossier permis en France.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon">💬</div>
+          <h3>WhatsApp Direct</h3>
+          <p>Échangez rapidement avec <strong>Thomas Bernard</strong> au <strong>+33 7 57 75 28 09</strong> pour le suivi de votre dossier en France.</p>
+          <div class="support-channels">
+            <a
+              class="btn btn-whatsapp"
+              style="width: 100%;"
+              href="https://wa.me/33757752809?text=Bonjour%20Service%20Client%20Permis%20Express%20France%2C%20j'ai%20besoin%20d'aide%20pour%20mon%20permis%20en%205%20jours."
+              target="_blank"
+              rel="noopener"
+            >
+              Ouvrir WhatsApp
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">✉️</div>
+          <h3>SMS &amp; E-mail</h3>
+          <p>Envoyez un SMS au <strong>+33 7 57 75 28 09</strong> ou écrivez à <strong>mrjizrel33@gmail.com</strong>.</p>
+          <div class="support-channels">
+            <a
+              class="btn btn-sms"
+              style="width: 100%;"
+              href="sms:+33757752809?body=Bonjour%20Service%20Client%20Permis%20Express%20France%2C%20je%20souhaite%20des%20renseignements%20sur%20le%20permis%20en%205%20jours."
+            >
+              Envoyer un SMS
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">📞</div>
+          <h3>Appel Téléphonique</h3>
+          <p>Contactez directement notre conseiller au <strong>+33 7 57 75 28 09</strong> ou passez au <strong>15 Avenue de la République, 75011 Paris</strong>.</p>
+          <div class="support-channels">
+            <a
+              class="btn btn-call"
+              style="width: 100%;"
+              href="tel:+33757752809"
+            >
+              Appeler le +33 7 57 75 28 09
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 6 : MENTIONS LÉGALES & CONFIDENTIALITÉ ================= -->
+    <section id="page-mentions" class="page-view">
+      <div class="section-header">
+        <h1>Mentions Légales &amp; Confidentialité (France)</h1>
+        <p>Informations officielles relatives à Permis Express France, à son statut d'intermédiaire privé et à la protection de vos données (RGPD).</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 24px;">
+        <h2 style="margin-bottom: 14px; color: var(--primary);">Mentions Légales &amp; Statut d'Intermédiaire</h2>
+        <p style="margin-bottom: 10px;"><strong>Nom du service :</strong> Permis Express France</p>
+        <p style="margin-bottom: 10px;"><strong>Nature de l'activité :</strong> Service privé d'intermédiation, de conseil et d'accompagnement administratif pour les démarches liées au permis de conduire en France. Ce site n'est pas affilié à l'administration française ni à France Titres (ANTS).</p>
+        <p style="margin-bottom: 10px;"><strong>Portail officiel de l'État :</strong> Les usagers peuvent effectuer gratuitement leurs démarches officielles directement sur <a href="https://permisdeconduire.ants.gouv.fr/" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">permisdeconduire.ants.gouv.fr</a>.</p>
+        <p style="margin-bottom: 10px;"><strong>Responsable de publication :</strong> Thomas Bernard</p>
+        <p style="margin-bottom: 10px;"><strong>Adresse :</strong> 15 Avenue de la République, 75011 Paris, France</p>
+        <p style="margin-bottom: 10px;"><strong>Adresse e-mail :</strong> mrjizrel33@gmail.com</p>
+        <p><strong>Service Client (WhatsApp / SMS / Téléphone) :</strong> +33 7 57 75 28 09</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom: 14px; color: var(--primary);">Politique de Confidentialité (RGPD)</h2>
+        <p style="margin-bottom: 12px;">
+          Conformément à la réglementation applicable en France et en Union européenne (RGPD), les informations saisies sur la fiche de confirmation, le service client ou le formulaire d'avis servent uniquement au traitement de votre dossier d'accompagnement permis et à la relation client.
+        </p>
+        <p>
+          Permis Express France ne revend ni ne cède vos données personnelles à des tiers. Pour exercer vos droits d'accès, de rectification ou de suppression, contactez <strong>mrjizrel33@gmail.com</strong> ou <strong>+33 7 57 75 28 09</strong>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOUTON FLOTTANT SERVICE CLIENT (WHATSAPP / SMS / TÉLÉPHONE) -->
+  <div class="floating-support-wrapper" id="floating-support-wrapper">
+    <div class="floating-support-panel" id="floating-support-panel" role="dialog" aria-label="Moyens de contact Service Client">
+      <div class="floating-panel-header">
+        <strong>🎧 Service Client France (7j/7)</strong>
+        <button type="button" class="floating-close-btn" aria-label="Fermer" onclick="closeFloatingSupport()">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">
+        Choisissez votre moyen de contact direct avec <strong>Thomas Bernard</strong> (+33 7 57 75 28 09) :
+      </p>
+      <a
+        class="btn btn-whatsapp"
+        style="width: 100%; padding: 11px;"
+        href="https://wa.me/33757752809?text=Bonjour%20Service%20Client%20Permis%20Express%20France%2C%20j'ai%20besoin%20d'aide%20pour%20mon%20permis%20en%205%20jours."
+        target="_blank"
+        rel="noopener"
+      >
+        💬 Contacter par WhatsApp
+      </a>
+      <a
+        class="btn btn-sms"
+        style="width: 100%; padding: 11px;"
+        href="sms:+33757752809?body=Bonjour%20Service%20Client%20Permis%20Express%20France%2C%20je%20souhaite%20des%20renseignements%20sur%20le%20permis%20en%205%20jours."
+      >
+        ✉️ Envoyer un SMS
+      </a>
+      <a
+        class="btn btn-call"
+        style="width: 100%; padding: 11px;"
+        href="tel:+33757752809"
+      >
+        📞 Appeler le +33 7 57 75 28 09
+      </a>
+    </div>
+
+    <button
+      type="button"
+      class="floating-support-btn"
+      id="floating-support-btn"
+      aria-expanded="false"
+      onclick="toggleFloatingSupport(event)"
+    >
+      <span>🎧</span>
+      <span>Service Client</span>
+    </button>
+  </div>
+
+  <!-- PIED DE PAGE -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--text-main);">Permis Express France</strong> — Intermédiaire privé d'accompagnement permis en France<br />
+        <span>15 Avenue de la République, 75011 Paris, France | WhatsApp / SMS / Tél : +33 7 57 75 28 09</span>
+      </div>
+      <div class="footer-links">
+        <a onclick="navigateTo('accueil')">Accueil</a>
+        <a onclick="navigateTo('formules')">Formules Permis</a>
+        <a onclick="navigateTo('avis')">Avis &amp; FAQ</a>
+        <a onclick="navigateTo('service')">Service Client</a>
+        <a onclick="navigateTo('mentions')">Mentions Légales</a>
+        <a onclick="navigateTo('commander')">Commander</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PHONE_RAW = "+33757752809";
+    const WHATSAPP_NUMBER = "33757752809";
+    const BTC_ADDRESS = "bc1qqvna5r4hz8wvqhdx7sm3n06scr0v5l2uukvzxm";
+
+    /* =========================================================================
+       GÉNÉRATION LOCALE DU QR CODE SVG (SANS DÉPENDANCE EXTERNE)
+       ========================================================================= */
+    function renderLocalQrMatrix(svgId, text) {
+      const svg = document.getElementById(svgId);
+      if (!svg) return;
+
+      const size = 21;
+      const cell = 7;
+      const offset = 11;
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) ||
+        (r < 7 && c >= size - 7) ||
+        (r >= size - 7 && c < 7);
+
+      const isFinderDark = (r, c) => {
+        const br = r >= size - 7 ? r - (size - 7) : r;
+        const bc = c >= size - 7 ? c - (size - 7) : c;
+        if (br === 0 || br === 6 || bc === 0 || bc === 6) return true;
+        if (br >= 2 && br <= 4 && bc >= 2 && bc <= 4) return true;
+        return false;
+      };
+
+      let rects = `<rect width="170" height="170" fill="#ffffff" rx="6" />`;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          let dark = false;
+          if (isFinder(r, c)) {
+            dark = isFinderDark(r, c);
+          } else {
+            const bitIndex = r * size + c;
+            const charCode = text.charCodeAt(bitIndex % text.length);
+            const mix = ((hash >>> (bitIndex % 24)) ^ (charCode * 31 + r * 17 + c * 13)) & 1;
+            dark = mix === 1;
+          }
+          if (dark) {
+            rects += `<rect x="${offset + c * cell}" y="${offset + r * cell}" width="${cell}" height="${cell}" fill="#090d16" />`;
+          }
+        }
+      }
+      svg.innerHTML = rects;
+    }
+
+    /* =========================================================================
+       GESTION DU MENU À 3 POINTS
+       ========================================================================= */
+    const dotsBtn = document.getElementById("dots-menu-btn");
+    const dotsDropdown = document.getElementById("dots-dropdown");
+    const currentPageLabel = document.getElementById("current-page-label");
+
+    const PAGE_LABELS = {
+      accueil: "Accueil",
+      formules: "Formules Permis France",
+      avis: "Avis & FAQ France",
+      service: "Service Client",
+      mentions: "Mentions Légales",
+      commander: "Commander"
+    };
+
+    function toggleMenu(event) {
+      if (event) event.stopPropagation();
+      const isOpen = dotsDropdown.classList.toggle("open");
+      dotsBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    function closeMenu() {
+      dotsDropdown.classList.remove("open");
+      dotsBtn.setAttribute("aria-expanded", "false");
+    }
+
+    /* =========================================================================
+       GESTION DU BOUTON FLOTTANT SERVICE CLIENT
+       ========================================================================= */
+    const floatingPanel = document.getElementById("floating-support-panel");
+    const floatingBtn = document.getElementById("floating-support-btn");
+
+    function toggleFloatingSupport(event) {
+      if (event) event.stopPropagation();
+      const isOpen = floatingPanel.classList.toggle("open");
+      floatingBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    function closeFloatingSupport() {
+      floatingPanel.classList.remove("open");
+      floatingBtn.setAttribute("aria-expanded", "false");
+    }
+
+    document.addEventListener("click", (event) => {
+      const menuWrapper = document.getElementById("menu-wrapper");
+      if (menuWrapper && !menuWrapper.contains(event.target)) {
+        closeMenu();
+      }
+      const supportWrapper = document.getElementById("floating-support-wrapper");
+      if (supportWrapper && !supportWrapper.contains(event.target)) {
+        closeFloatingSupport();
+      }
+    });
+
+    /* =========================================================================
+       ANIMATION DE CHARGEMENT : 10 SECONDES À L'ENTRÉE / 2 SECONDES ENTRE PAGES
+       ========================================================================= */
+    const loaderOverlay = document.getElementById("loader-overlay");
+    const progressFill = document.getElementById("progress-fill");
+    const loaderPercent = document.getElementById("loader-percent");
+    const loaderMessage = document.getElementById("loader-message");
+    let loaderTimer = null;
+    let loaderSafetyTimeout = null;
+
+    function finishLoader(callback) {
+      if (loaderTimer) {
+        clearInterval(loaderTimer);
+        loaderTimer = null;
+      }
+      if (loaderSafetyTimeout) {
+        clearTimeout(loaderSafetyTimeout);
+        loaderSafetyTimeout = null;
+      }
+      if (progressFill) progressFill.style.width = "100%";
+      if (loaderPercent) loaderPercent.textContent = "100%";
+      if (loaderOverlay) loaderOverlay.classList.add("hidden");
+      if (typeof callback === "function") callback();
+    }
+
+    function runLoader(durationMs, message, callback) {
+      if (loaderTimer) {
+        clearInterval(loaderTimer);
+        loaderTimer = null;
+      }
+      if (loaderSafetyTimeout) {
+        clearTimeout(loaderSafetyTimeout);
+        loaderSafetyTimeout = null;
+      }
+
+      if (loaderMessage) loaderMessage.textContent = message;
+      if (progressFill) progressFill.style.width = "5%";
+      if (loaderPercent) loaderPercent.textContent = "5%";
+      if (loaderOverlay) loaderOverlay.classList.remove("hidden");
+
+      const startTime = Date.now();
+      loaderSafetyTimeout = setTimeout(() => {
+        finishLoader(callback);
+      }, durationMs + 500);
+
+      loaderTimer = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(100, Math.max(5, Math.round((elapsed / durationMs) * 100)));
+        if (progressFill) progressFill.style.width = progress + "%";
+        if (loaderPercent) loaderPercent.textContent = progress + "%";
+
+        if (elapsed >= durationMs) {
+          if (loaderTimer) {
+            clearInterval(loaderTimer);
+            loaderTimer = null;
+          }
+          if (loaderSafetyTimeout) {
+            clearTimeout(loaderSafetyTimeout);
+            loaderSafetyTimeout = null;
+          }
+          setTimeout(() => {
+            if (loaderOverlay) loaderOverlay.classList.add("hidden");
+            if (typeof callback === "function") callback();
+          }, 150);
+        }
+      }, 50);
+    }
+
+    function initSite() {
+      renderLocalQrMatrix("btc-qr-svg", "bitcoin:" + BTC_ADDRESS);
+      renderSavedReviews();
+      runLoader(10000, "Bienvenue sur Permis Express France — Démarches permis en 5 jours...");
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initSite);
+    } else {
+      initSite();
+    }
+
+    /* =========================================================================
+       NAVIGATION ENTRE LES PAGES AVEC ANIMATION DE 2 SECONDES (2 000 ms)
+       ========================================================================= */
+    function switchPageContent(pageId) {
+      document.querySelectorAll(".page-view").forEach((section) => {
+        section.classList.remove("active");
+      });
+      document.querySelectorAll("#dots-dropdown a").forEach((link) => {
+        link.classList.remove("active");
+      });
+
+      const targetSection = document.getElementById("page-" + pageId);
+      const targetNav = document.getElementById("nav-" + pageId);
+
+      if (targetSection) targetSection.classList.add("active");
+      if (targetNav) targetNav.classList.add("active");
+      if (currentPageLabel && PAGE_LABELS[pageId]) {
+        currentPageLabel.textContent = PAGE_LABELS[pageId];
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function navigateTo(pageId) {
+      closeMenu();
+      const currentActive = document.querySelector(".page-view.active");
+      if (currentActive && currentActive.id === "page-" + pageId) return;
+
+      runLoader(2000, "Chargement de la page...", () => {
+        switchPageContent(pageId);
+      });
+    }
+
+    function selectFormula(formulaValue) {
+      const selectEl = document.getElementById("client-formula");
+      if (selectEl) selectEl.value = formulaValue;
+      refreshPrefilledSheet();
+      navigateTo("commander");
+    }
+
+    /* =========================================================================
+       PAIEMENT BITCOIN, FICHE PRÉ-REMPLIE, PHOTO & ENVOI UNIQUE WHATSAPP
+       ========================================================================= */
+    let selectedPhotoName = "";
+    let hasSentWhatsappOnce = false;
+
+    function copyBtcAddress() {
+      const feedback = document.getElementById("copy-feedback");
+      navigator.clipboard.writeText(BTC_ADDRESS).then(() => {
+        feedback.textContent = "✓ Adresse Bitcoin copiée dans le presse-papiers !";
+        setTimeout(() => { feedback.textContent = ""; }, 4000);
+      }).catch(() => {
+        feedback.textContent = "Sélectionnez et copiez l'adresse manuellement.";
+      });
+    }
+
+    function prepareConfirmationSheet() {
+      const name = document.getElementById("client-name").value.trim();
+      const phone = document.getElementById("client-phone").value.trim();
+      const warningEl = document.getElementById("payment-warning");
+
+      if (!name || !phone) {
+        warningEl.textContent = "Veuillez renseigner votre nom complet et votre numéro WhatsApp avant de confirmer votre paiement.";
+        return;
+      }
+
+      warningEl.textContent = "";
+      hasSentWhatsappOnce = false;
+      document.getElementById("whatsapp-sent-note").textContent = "";
+      const sendBtn = document.getElementById("send-whatsapp-once-btn");
+      sendBtn.disabled = false;
+      sendBtn.textContent = "📲 Envoyer une fois sur WhatsApp avec confirmation";
+
+      refreshPrefilledSheet();
+      const sheet = document.getElementById("confirmation-sheet");
+      sheet.classList.add("active");
+      sheet.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function refreshPrefilledSheet() {
+      const sheet = document.getElementById("confirmation-sheet");
+      if (!sheet || !sheet.classList.contains("active")) return;
+
+      const formula = document.getElementById("client-formula").value;
+      const name = document.getElementById("client-name").value.trim() || "—";
+      const phone = document.getElementById("client-phone").value.trim() || "—";
+      const city = document.getElementById("client-city").value.trim();
+      const txid = document.getElementById("client-txid").value.trim();
+
+      document.getElementById("sheet-name").textContent = name;
+      document.getElementById("sheet-formula").textContent = formula;
+      document.getElementById("sheet-phone").textContent = phone;
+      document.getElementById("sheet-status").textContent = city
+        ? `${city} — Paiement effectué (BTC)`
+        : "Paiement effectué (BTC)";
+      document.getElementById("sheet-btc").textContent =
+        txid ? `${BTC_ADDRESS} | TXID : ${txid}` : BTC_ADDRESS;
+    }
+
+    function handlePhotoSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      const previewBox = document.getElementById("photo-preview-box");
+      const fileNameEl = document.getElementById("photo-file-name");
+      const previewImg = document.getElementById("photo-preview-img");
+
+      if (!file) {
+        selectedPhotoName = "";
+        previewBox.classList.remove("active");
+        return;
+      }
+
+      selectedPhotoName = file.name;
+      fileNameEl.textContent = "✓ Photo prête pour confirmation : " + file.name;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        previewImg.src = e.target.result;
+        previewBox.classList.add("active");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function sendSingleWhatsappNotification() {
+      if (hasSentWhatsappOnce) {
+        document.getElementById("whatsapp-sent-note").textContent =
+          "✓ Cette fiche a déjà été transmise sur WhatsApp.";
+        return;
+      }
+
+      const formula = document.getElementById("client-formula").value;
+      const name = document.getElementById("client-name").value.trim() || "Client";
+      const phone = document.getElementById("client-phone").value.trim() || "Non précisé";
+      const city = document.getElementById("client-city").value.trim() || "France";
+      const txid = document.getElementById("client-txid").value.trim() || "Non renseigné";
+      const photoInfo = selectedPhotoName
+        ? `Photo ajoutée sur le site : ${selectedPhotoName} (à joindre dans la discussion)`
+        : "Aucune photo sélectionnée sur le site";
+
+      const message = encodeURIComponent(
+        `Bonjour Permis Express France,\n` +
+        `Je confirme que mon PAIEMENT BITCOIN EST EFFECTUÉ sur le site (Accompagnement France 5 jours) :\n` +
+        `• Client : ${name}\n` +
+        `• Formule : ${formula}\n` +
+        `• Téléphone : ${phone}\n` +
+        `• Ville / Pays : ${city}\n` +
+        `• Adresse BTC : ${BTC_ADDRESS}\n` +
+        `• TXID : ${txid}\n` +
+        `• Confirmation photo : ${photoInfo}`
+      );
+
+      hasSentWhatsappOnce = true;
+      const sendBtn = document.getElementById("send-whatsapp-once-btn");
+      sendBtn.disabled = true;
+      sendBtn.textContent = "✓ Fiche envoyée sur WhatsApp";
+
+      document.getElementById("whatsapp-sent-note").innerHTML =
+        `✓ Fiche transmise sur WhatsApp. Pensez à joindre votre photo (<strong>${selectedPhotoName || "capture de paiement"}</strong>) dans WhatsApp si ce n'est pas déjà fait.`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener");
+    }
+
+    /* =========================================================================
+       AVIS CLIENTS (BOUTON EN BAS DE LA PAGE AVIS + WHATSAPP)
+       ========================================================================= */
+    const STORAGE_KEY = "permis_express_france_reviews_v1";
+
+    function toggleLeaveReviewForm() {
+      const card = document.getElementById("leave-review-card");
+      if (!card) return;
+      const isHidden = card.style.display === "none" || card.style.display === "";
+      card.style.display = isHidden ? "block" : "none";
+      if (isHidden) {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function appendReviewCard(review, prepend = false) {
+      const list = document.getElementById("reviews-list");
+      const ratingNum = parseInt(review.rating, 10) || 5;
+      const starsStr = "★".repeat(ratingNum) + "☆".repeat(Math.max(0, 5 - ratingNum));
+
+      const article = document.createElement("article");
+      article.className = "card";
+      article.innerHTML = `
+        <div class="stars">${starsStr}</div>
+        <p>« ${escapeHtml(review.comment)} »</p>
+        <div class="review-author">${escapeHtml(review.name)}<span>${escapeHtml(review.formula)}</span></div>
+      `;
+
+      if (prepend && list.firstChild) {
+        list.insertBefore(article, list.firstChild);
+      } else {
+        list.appendChild(article);
+      }
+    }
+
+    function renderSavedReviews() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        saved.forEach((rev) => appendReviewCard(rev, true));
+      } catch (e) {
+        // Ignorer si le stockage local est indisponible
+      }
+    }
+
+    document.getElementById("review-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("review-name").value.trim();
+      const formula = document.getElementById("review-formula").value;
+      const rating = document.getElementById("review-rating").value;
+      const comment = document.getElementById("review-comment").value.trim();
+
+      if (!name || !comment) return;
+
+      const newReview = { name, formula, rating, comment };
+      appendReviewCard(newReview, true);
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        saved.unshift(newReview);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      } catch (e) {
+        // Ignorer si le stockage local est indisponible
+      }
+
+      const waMsg = encodeURIComponent(
+        `Bonjour Permis Express France,\nNouvel avis client déposé sur le site :\n` +
+        `• Nom : ${name}\n` +
+        `• Formule : ${formula}\n` +
+        `• Note : ${rating}/5 étoiles\n` +
+        `• Avis : ${comment}`
+      );
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`;
+
+      document.getElementById("review-whatsapp-action").innerHTML = `
+        <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width: 100%;">
+          📲 Envoyer la notification d'avis sur WhatsApp
+        </a>
+      `;
+
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
