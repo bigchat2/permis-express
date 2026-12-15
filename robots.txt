@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://permis-express-vert.vercel.app/sitemap.xml
